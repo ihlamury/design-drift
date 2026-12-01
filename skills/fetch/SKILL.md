@@ -23,6 +23,7 @@ The user has invoked `/design-drift:fetch $ARGUMENTS`.
 
 | User types | File looked up |
 |------------|---------------|
+| claude | skills/designs/claude-ai.md |
 | linear | skills/designs/linear.app.md |
 | mistral | skills/designs/mistral.ai.md |
 | runway | skills/designs/runwayml.md |

@@ -43,7 +43,7 @@ The design-drift server also works in Claude.ai and ChatGPT as a connector: `htt
 /design-drift:fetch cursor     # preview any brand's DESIGN.md
 ```
 
-Once locked, the drift scanner fires automatically on every Write/Edit. No prompting needed.
+Once locked, run `/design-drift:check` after UI changes (or ask Claude to check) to catch drift.
 
 ## Brand coverage — 121 brands
 
@@ -63,20 +63,11 @@ Fetches DESIGN.md from awesome-design-md → cached to `.design-cache/stripe.md`
 Loads bundled SKILL.md constraint layer → `skills/brands/stripe/SKILL.md`
 Writes `.design-lock` with brand + coverage tier
 
-**2. Enforce** — automatic on every write
-`PostToolUse` hook fires after every Write/Edit to a UI file
-Scanner reads `.design-lock`, loads available sources (SKILL.md + cached DESIGN.md)
-Tokens extracted dynamically — colors, fonts, spacing grid, border-radius
-Violations surface inline with line numbers and exact fix hints
+**2. Build** — Claude follows the locked design
+`.design-lock` points Claude at the brand's SKILL.md and DESIGN.md while it writes UI
 
 **3. Audit** — `/design-drift:check`
 Scans all UI files, returns structured violation report, offers auto-fix
-
-## Why dynamic extraction
-
-The scanner has zero hardcoded brand data. It parses whatever SKILL.md and DESIGN.md
-text is available and extracts tokens at runtime. Adding a new brand requires only
-adding a SKILL.md — no scanner changes needed.
 
 ## Powered by
 

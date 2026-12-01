@@ -25,4 +25,4 @@ https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/segment
 
 The DESIGN.md (fetched at lock time) provides visual atmosphere and additional color tokens.
 This SKILL.md provides MUST/SHOULD/NEVER enforcement rules.
-The drift scanner reads both files to extract tokens dynamically — no hardcoded values.
+/design-drift:check reads both files to check UI code against this design.

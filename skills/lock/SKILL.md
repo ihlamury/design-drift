@@ -16,10 +16,10 @@ If `$ARGUMENTS` starts with `http://` or `https://`, or is a domain that is not 
    (colors, fonts, type sizes, dark mode, motion), a project code and the pay link ($5 once for this project, no
    subscription). Show the first look and the pay link as they are. If the tool says the site cannot be read (bot
    check, login, error), tell the user why and stop.
-2. When the user says they paid, call `get_design_files` with the project code. Write every file it returns under
-   `design/` in the project root (keep the folder names it gives, e.g. `design/agent-rules/...`). Also copy DESIGN.md
-   to `.design-cache/<host>.md` so the local scanner reads its tokens. If the project is not paid yet, show the pay link
-   again.
+2. When the user says they paid, call `get_design_files` with the project code. It returns DESIGN.md inline plus a
+   save command that downloads every file into `design/` (keep the folder names, e.g. `design/agent-rules/...`). Run the
+   save command, or call `get_design_files` with `include: "all"` and write each file yourself. Also copy DESIGN.md to
+   `.design-cache/<host>.md` so the check reads its tokens. If the project is not paid yet, show the pay link again.
 3. Write `.design-lock`:
    ```
    BRAND=<host>
@@ -32,7 +32,7 @@ If `$ARGUMENTS` starts with `http://` or `https://`, or is a domain that is not 
 4. Show the "Brand feel" rules from DESIGN.md (they lead the file) and confirm:
    ```
    ✓ Design lock active: <host> (your site, project <code>)
-   Drift scanner enforcing on every UI write. /design-drift:check runs the full check, brand feel included.
+   Run /design-drift:check after UI changes: it checks the code against this design, brand feel included.
    ```
 
 Otherwise `$ARGUMENTS` is a bundled brand; continue below.
@@ -63,7 +63,7 @@ first lookup fails:
 ## Steps
 
 1. **Check for bundled DESIGN.md** in `skills/designs/` in the plugin directory:
-   - Try `skills/designs/$ARGUMENTS.md` first
+   - Try `skills/designs/$ARGUMENTS.md` first (`claude` is `skills/designs/claude-ai.md`)
    - If not found, try slug variants: `$ARGUMENTS.app.md`, `$ARGUMENTS.ai.md`, etc.
    - If found: create `.design-cache/` in project root, copy content to `.design-cache/$ARGUMENTS.md`
 
@@ -97,12 +97,12 @@ first lookup fails:
 7. **Confirm**:
    ```
    ✓ Design lock active: [brand] ([tier])
-   Drift scanner enforcing on every UI write.
+Run /design-drift:check after UI changes to catch drift.
    Run /design-drift:check to audit existing files.
    ```
 
 ## Notes
 - `.design-lock` and `.design-cache/` are session-local — both in `.gitignore`
-- The scanner reads tokens dynamically from bundled files at runtime. No hardcoded data.
+- /design-drift:check reads the tokens from these files when it runs.
 - DESIGN.md files are sourced from getdesign.md (via `npx getdesign`) and bundled in `skills/designs/`.
 - 66 brands have bundled DESIGN.md. 87 brands have bundled SKILL.md. 121 brands total across both.
