@@ -21,6 +21,11 @@ The user has invoked `/design-drift:check $ARGUMENTS`.
    - `.design-cache/[brand].md` (if exists)
    If neither exists, prompt re-run of `/design-drift:lock [brand]`.
 
+   If `.design-lock` has a `PROJECT=` line (a site locked from a link), also call the `check_design_drift` tool
+   (design-drift MCP server) with that project code and the files in scope (path and content, up to 50 files per call).
+   Include its findings in the report: they cover the brand feel too (shadows, gradients, rounded shapes, heading
+   weight, motion) and give the exact value to use.
+
 4. **Check each file** for:
    - **Color violations** — hardcoded hex/rgb not in design system
    - **Typography violations** — font-family not matching design system fonts

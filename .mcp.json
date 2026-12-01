@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "design-drift": {
+      "type": "http",
+      "url": "https://design-drift.llmpreneur.com/mcp"
+    }
+  }
+}

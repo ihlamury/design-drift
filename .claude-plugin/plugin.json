@@ -1,7 +1,7 @@
 {
   "name": "design-drift",
-  "description": "Lock your design system, prevent drift. 121 brands. Enforces constraints on every UI write via PostToolUse hooks. Powered by ihlamury/design-skills + VoltAgent/awesome-design-md.",
-  "version": "1.0.0",
+  "description": "Lock your design system, prevent drift. Lock your own site from a link (full design system + brand feel rules, $5 per project) or one of 121 bundled brands. Enforces it on every UI write.",
+  "version": "1.1.0",
   "author": {
     "name": "Yagiz Ihlamur",
     "url": "https://github.com/ihlamury"
@@ -9,5 +9,12 @@
   "homepage": "https://github.com/ihlamury/design-drift",
   "repository": "https://github.com/ihlamury/design-drift",
   "license": "MIT",
-  "keywords": ["design-system", "ui", "vibe-coding", "design-drift", "claude-code"]
+  "keywords": [
+    "design-system",
+    "ui",
+    "vibe-coding",
+    "design-drift",
+    "claude-code"
+  ],
+  "privacyPolicyUrl": "https://design-drift.llmpreneur.com/privacy"
 }

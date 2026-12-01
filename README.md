@@ -19,9 +19,24 @@ claude --plugin-dir https://github.com/ihlamury/design-drift
 /plugin install design-drift@ihlamury
 ```
 
+## Lock your own site
+
+```bash
+/design-drift:lock https://yoursite.com
+```
+
+Reads your live site and gives a free first look: colors, fonts, type scale, dark mode, motion. For $5 per project
+(once, no subscription) you get the full design system: DESIGN.md led by **brand feel** rules measured from the site
+(color discipline, contrast, heading voice, corners, depth, spacing, motion), Tailwind config (v3 and v4), design
+tokens, CSS variables, and rules files for Claude Code, Cursor and Codex. After that, every UI write is checked
+against it, and `/design-drift:check` flags anything off the design or off the brand's feel, with the value to use.
+
+The design-drift server also works in Claude.ai and ChatGPT as a connector: `https://design-drift.llmpreneur.com/mcp`.
+
 ## Usage
 
 ```bash
+/design-drift:lock https://yoursite.com   # lock your own site
 /design-drift:lock linear      # lock a brand
 /design-drift:check            # audit all UI files
 /design-drift:diff src/Button.tsx  # token diff on one file

@@ -1,11 +1,41 @@
 ---
 name: lock
-description: "Lock a brand design system for the session. Activates drift enforcement on all subsequent UI writes. Supports 121 brands. Usage: /design-drift:lock [brand]."
+description: "Lock a design system for the session: your own site from a link (https://yoursite.com) or one of 121 bundled brands. Activates drift enforcement on all subsequent UI writes. Usage: /design-drift:lock [link or brand]."
 ---
 
 # Design Drift — Lock
 
 The user has invoked `/design-drift:lock $ARGUMENTS`.
+
+## Your own site (a link)
+
+If `$ARGUMENTS` starts with `http://` or `https://`, or is a domain that is not a bundled brand file (for example
+`acme.com`, not `linear.app`), lock that site from its live pages:
+
+1. Call the `extract_design_system` tool (design-drift MCP server) with `url: $ARGUMENTS`. It returns a free first look
+   (colors, fonts, type sizes, dark mode, motion), a project code and the pay link ($5 once for this project, no
+   subscription). Show the first look and the pay link as they are. If the tool says the site cannot be read (bot
+   check, login, error), tell the user why and stop.
+2. When the user says they paid, call `get_design_files` with the project code. Write every file it returns under
+   `design/` in the project root (keep the folder names it gives, e.g. `design/agent-rules/...`). Also copy DESIGN.md
+   to `.design-cache/<host>.md` so the local scanner reads its tokens. If the project is not paid yet, show the pay link
+   again.
+3. Write `.design-lock`:
+   ```
+   BRAND=<host>
+   LOCKED_AT=<current ISO timestamp>
+   SOURCE=design-drift-site
+   PROJECT=<project code>
+   HAS_SKILL=false
+   HAS_DESIGN_MD=true
+   ```
+4. Show the "Brand feel" rules from DESIGN.md (they lead the file) and confirm:
+   ```
+   ✓ Design lock active: <host> (your site, project <code>)
+   Drift scanner enforcing on every UI write. /design-drift:check runs the full check, brand feel included.
+   ```
+
+Otherwise `$ARGUMENTS` is a bundled brand; continue below.
 
 ## Source resolution logic
 
