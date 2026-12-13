@@ -37,6 +37,8 @@ If `$ARGUMENTS` starts with `http://` or `https://`, or is a domain that is not 
 
 Otherwise `$ARGUMENTS` is a bundled brand; continue below.
 
+`<brand>` below is the brand name the user gave, lowercased, using only letters, digits, dots and dashes (for example `linear.app`, `stripe`). If it has any other character, say it is not a brand name and stop.
+
 ## Source resolution logic
 
 design-drift pulls from two bundled sources. Use both when available, fall back gracefully.
@@ -63,11 +65,11 @@ first lookup fails:
 ## Steps
 
 1. **Check for bundled DESIGN.md** in `skills/designs/` in the plugin directory:
-   - Try `skills/designs/$ARGUMENTS.md` first (`claude` is `skills/designs/claude-ai.md`)
-   - If not found, try slug variants: `$ARGUMENTS.app.md`, `$ARGUMENTS.ai.md`, etc.
-   - If found: create `.design-cache/` in project root, copy content to `.design-cache/$ARGUMENTS.md`
+   - Try `skills/designs/<brand>.md` first (`claude` is `skills/designs/claude-ai.md`)
+   - If not found, try slug variants: `<brand>.app.md`, `<brand>.ai.md`, etc.
+   - If found: create `.design-cache/` in project root, copy content to `.design-cache/<brand>.md`
 
-2. **Check for bundled SKILL.md** at `skills/brands/$ARGUMENTS/SKILL.md` in the plugin directory.
+2. **Check for bundled SKILL.md** at `skills/brands/<brand>/SKILL.md` in the plugin directory.
 
 3. **If both fail**: tell the user "$ARGUMENTS not found in design-skills (87 brands) or getdesign.md (66 brands). Check the brand name." Stop.
 
@@ -78,7 +80,7 @@ first lookup fails:
 
 5. **Write `.design-lock`** to the project root:
    ```
-   BRAND=$ARGUMENTS
+   BRAND=<brand>
    LOCKED_AT=<current ISO timestamp>
    SOURCE=design-drift
    HAS_SKILL=<true|false>
