@@ -13,7 +13,7 @@ If `$ARGUMENTS` starts with `http://` or `https://`, or is a domain that is not 
 `acme.com`, not `linear.app`), lock that site from its live pages:
 
 1. Call the `extract_design_system` tool (design-drift MCP server) with `url: $ARGUMENTS`. It returns a free first look
-   (colors, fonts, type sizes, dark mode, motion), a project code and the pay link ($5 once for this project, no
+   (colors, fonts, type sizes, dark mode, motion), a project code and the pay link (5 US dollars once for this project, no
    subscription). Show the first look and the pay link as they are. If the tool says the site cannot be read (bot
    check, login, error), tell the user why and stop.
 2. When the user says they paid, call `get_design_files` with the project code. It returns DESIGN.md inline plus a
