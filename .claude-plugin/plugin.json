@@ -1,7 +1,7 @@
 {
   "name": "design-drift",
-  "description": "Lock your design system, prevent drift. Lock your own site from a link (full design system + brand feel rules, $5 per project) or one of 121 bundled brands. /design-drift:check audits your UI against it.",
-  "version": "1.2.0",
+  "description": "Lock your design system, prevent drift. Lock your own site from a link (design system + brand feel rules, $5 per project) or one of 121 bundled brands; record a page's motion with /design-drift:motion. /design-drift:check audits your UI against it.",
+  "version": "1.3.0",
   "author": {
     "name": "Yagiz Ihlamur",
     "url": "https://github.com/ihlamury"

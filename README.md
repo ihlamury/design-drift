@@ -1,14 +1,14 @@
 # design-drift
 
-> Lock your design system. Enforce it automatically. Stop AI drift.
+> Lock your design system, from your own site or 121 brands. Stop AI drift.
 
-**design-drift** is a Claude Code plugin that prevents AI agents from drifting
-away from your design system — in real time, on every write.
+**design-drift** is a Claude plugin that keeps AI agents on your design system: lock it once, Claude builds to it,
+and `/design-drift:check` catches anything off the design.
 
 ```
 ihlamury/design-skills   →   87 brands, MUST/SHOULD/NEVER constraint layer
 VoltAgent/awesome-design-md  →   59 brands, visual atmosphere + token layer
-design-drift             →   121 brands total, enforcement on every UI write
+design-drift             →   121 brands + your own site from a link, drift checks
 ```
 
 ## Install
@@ -28,10 +28,17 @@ claude --plugin-dir https://github.com/ihlamury/design-drift
 Reads your live site and gives a free first look: colors, fonts, type scale, dark mode, motion. For $5 per project
 (once, no subscription) you get the full design system: DESIGN.md led by **brand feel** rules measured from the site
 (color discipline, contrast, heading voice, corners, depth, spacing, motion), Tailwind config (v3 and v4), design
-tokens, CSS variables, and rules files for Claude Code, Cursor and Codex. After that, every UI write is checked
-against it, and `/design-drift:check` flags anything off the design or off the brand's feel, with the value to use.
+tokens, CSS variables, and rules files for Claude Code, Cursor and Codex. After that, `/design-drift:check` flags
+anything off the design or off the brand's feel, with the value to use.
 
-The design-drift server also works in Claude.ai and ChatGPT as a connector: `https://design-drift.llmpreneur.com/mcp`.
+The Design Drift server also works on its own as a connector in Claude.ai or any MCP client:
+`https://design-drift.llmpreneur.com/mcp`. More at https://design-drift.llmpreneur.com
+
+## Motion
+
+`/design-drift:motion https://example.com` records every animation on the page frame by frame in a real browser:
+entrances, hovers, scroll effects, loops, orbits, cursor effects and springs. The paid project ($5 once) adds MOTION.md
+with exact timings, easing curves and springs, plus code to rebuild each one.
 
 ## Usage
 
